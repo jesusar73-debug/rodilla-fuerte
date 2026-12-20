@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animaciones de rodilla</title>
+<meta name="claude:search" content="Vista previa de diez animaciones de ejercicios de fuerza para la rodilla, como peso muerto rumano, curl con toalla, step-up, puente, elevación de talones, equilibrio, sentadilla a silla, zancada, plancha lateral y curl nórdico. Una figura humana de lado se mueve en bucle, con el músculo que trabaja resaltado, el ritmo de cada fase, indicaciones de técnica y un botón para ver el error común. Parecido a las fichas animadas de una app de fisioterapia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#111214);--ink:light-dark(#15171a,#eeeeea);--muted:light-dark(#5d6168,#a3a6ab);
+  --card:light-dark(#f3f1ec,#1b1c1f);--line:light-dark(#dedbd3,#2c2e32);
+  --fig:light-dark(#22262b,#e9e9e5);--fig-lejos:light-dark(#9aa0a6,#5f6369);
+  --musculo:#ff5a1f;--musculo-borde:light-dark(#c63f0c,#ff8a5c);
+  --metal:light-dark(#3a3f45,#8d939a);--metal-brillo:light-dark(#8d949b,#c9ced3);
+  --toalla:#2f7fd1;--caja:light-dark(#d9d4c8,#2b2d31);--caja-borde:light-dark(#c3bcad,#3a3d42);--piso:light-dark(#ebe8e1,#1d1f22);--piso-linea:light-dark(#cfcac0,#34373c);--sombra:light-dark(rgba(0,0,0,.10),rgba(0,0,0,.45));
+  --error:#e0283a;--acento:#ff5a1f;--halo:var(--card)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.band{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 28px max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Archivo,"Albert Sans",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,8vw,46px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:26px;font-weight:800}
+.marca{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.marca i{width:12px;height:12px;border-radius:50%;background:var(--acento);display:block}
+.intro{color:var(--muted);margin:10px 0 0;max-width:60ch}
+.ficha{background:var(--card);border-radius:22px;margin-top:22px;overflow:hidden}
+.cab{padding:18px 18px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.dosis{font-weight:600;color:var(--muted)}
+.nuevo{font:600 13px "Albert Sans",sans-serif;background:var(--acento);color:#fff;border-radius:999px;padding:3px 9px;vertical-align:middle}
+.pierna{margin:2px 18px 0;font-weight:600;color:var(--muted)}
+.desde{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);font-weight:600}
+.escena{position:relative;padding:4px 10px 0}
+svg.anim{display:block;width:100%;height:auto;max-height:52vh;margin:0 auto}
+.fase{padding:10px 18px 0;font:700 21px/1.2 Archivo,sans-serif;min-height:2.6em;display:flex;align-items:center;gap:10px}
+.fase b{font:600 14px "Albert Sans",sans-serif;color:var(--muted);white-space:nowrap}
+.fase.error{color:var(--error)}
+.ritmo{display:flex;gap:3px;margin:8px 18px 0;height:10px;position:relative}
+.ritmo span{border-radius:5px;background:var(--line)}
+.ritmo span[data-t=baja]{background:color-mix(in srgb,var(--acento) 45%,var(--line))}
+.ritmo span[data-t=sube]{background:var(--fig)}
+.ritmo .aguja{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--acento);box-shadow:0 0 0 2px var(--card)}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;margin:8px 18px 0;font-size:14px;color:var(--muted)}
+.leyenda i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.mandos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px 18px 4px}
+button{font:600 17px "Albert Sans",sans-serif;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none}
+button.prim{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--error);border-color:var(--error);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+input[type=range]{width:calc(100% - 36px);margin:10px 18px 0;accent-color:var(--acento);height:32px}
+.cuerpo{padding:8px 18px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chips span{background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;display:flex;align-items:center;gap:8px}
+.chips span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--musculo)}
+ol{margin:0;padding-left:1.4em}ol li{margin:6px 0;font-size:17px}
+.evita{margin-top:14px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--error) 12%,var(--bg));display:flex;gap:10px;align-items:flex-start}
+.evita svg{flex:none;margin-top:3px}
+.evita strong{color:var(--error)}
+.aviso{margin-top:22px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+  <div class="marca"><i></i>Rodilla fuerte · vista previa</div>
+  <h1>Animaciones de prueba</h1>
+  <p class="intro">Los 10 ejercicios. Nuevos en el grupo 2: el resto de la sesión B. En naranja, el músculo que trabaja; la pierna cercana es la operada. Toca «Ver el error» para ver qué evitar.</p>
+  <div id="fichas"><p class="intro">Cargando…</p></div>
+  <p class="aviso">No sustituye una evaluación presencial de un ortopedista o fisioterapeuta.</p>
+</main>
+
+<template id="tpl">
+  <section class="ficha">
+    <div class="cab"><h2></h2><span class="dosis"></span></div>
+    <p class="pierna"></p>
+    <div class="escena"></div>
+    <div class="fase" aria-live="polite"><span class="txt"></span><b class="seg"></b></div>
+    <div class="ritmo" aria-hidden="true"><div class="aguja"></div></div>
+    <div class="leyenda"><span><i style="background:color-mix(in srgb,var(--acento) 45%,var(--line))"></i>Lento</span><span><i style="background:var(--fig)"></i>Más rápido</span><span><i style="background:var(--line)"></i>Pausa</span></div>
+    <input type="range" min="0" max="1000" value="0" aria-label="Mover la animación a mano">
+    <div class="mandos"><button class="prim play" type="button">Pausa</button><button class="err" type="button" aria-pressed="false">Ver el error</button></div>
+    <div class="cuerpo">
+      <div class="chips"></div>
+      <ol></ol>
+      <p class="desde"></p>
+      <div class="evita"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="var(--error)" stroke-width="3" stroke-linecap="round"/></svg><div><strong>Evita:</strong> <span class="err-txt"></span></div></div>
+    </div>
+  </section>
+</template>
+
+<script type="module">
+import { crearAnimacion } from '../../src/anim/motor.js';
+import rdl from '../../src/anim/ejercicios/peso-muerto-rumano.js';
+import curl from '../../src/anim/ejercicios/curl-deslizante.js';
+import stepUp from '../../src/anim/ejercicios/step-up.js';
+import puente from '../../src/anim/ejercicios/puente-una-pierna.js';
+import talones from '../../src/anim/ejercicios/talones-una-pierna.js';
+import equilibrio from '../../src/anim/ejercicios/equilibrio-una-pierna.js';
+import sentadilla from '../../src/anim/ejercicios/sentadilla-silla.js';
+import zancada from '../../src/anim/ejercicios/zancada-corta.js';
+import plancha from '../../src/anim/ejercicios/plancha-lateral.js';
+import nordico from '../../src/anim/ejercicios/curl-nordico.js';
+
+{
+  const defs = Object.fromEntries([rdl, curl, stepUp, puente, talones, equilibrio, sentadilla, zancada, plancha, nordico].map((d) => [d.id, d]));
+  const nuevos = new Set([sentadilla.id, zancada.id, plancha.id, nordico.id]);
+  const caja = document.getElementById('fichas');
+  const tpl = document.getElementById('tpl');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const dosis = (e) => {
+    const o = e.objetivo.min === e.objetivo.max ? e.objetivo.min : `${e.objetivo.min}-${e.objetivo.max}`;
+    const u = e.medida === 'segundos' ? ' s' : '';
+    return `Sesión ${e.sesion} · ${e.series} × ${o}${u}${e.porPierna ? ' por pierna' : ''}`;
+  };
+
+  function ficha(e, def) {
+    const n = tpl.content.firstElementChild.cloneNode(true);
+    n.querySelector('h2').textContent = e.nombre;
+    n.querySelector('.dosis').textContent = dosis(e);
+    if (nuevos.has(def.id)) n.querySelector('h2').insertAdjacentHTML('beforeend', ' <span class="nuevo">Nuevo</span>');
+    const pierna = n.querySelector('.pierna');
+    if (e.porLado) pierna.textContent = 'De frente, apoyado en el lado de la pierna operada. Luego cambia de lado.';
+    else if (e.porPierna) pierna.textContent = def.frente ? 'De frente: apoya la pierna operada, a tu izquierda en la pantalla. Luego cambia.' : 'Trabaja la pierna cercana: la operada. Luego cambia.';
+    else pierna.remove();
+    for (const m of def.musculos) {
+      const s = document.createElement('span');
+      s.textContent = m.nombre;
+      n.querySelector('.chips').append(s);
+    }
+    for (const c of e.indicaciones) {
+      const li = document.createElement('li');
+      li.textContent = c;
+      n.querySelector('ol').append(li);
+    }
+    n.querySelector('.err-txt').textContent = e.errorComun;
+    const desde = n.querySelector('.desde');
+    if (e.desdeSemana || e.planB) desde.textContent = [e.desdeSemana ? `Solo desde la semana ${e.desdeSemana}.` : '', e.planB ? `${e.planB.cuando}: ${e.planB.texto.charAt(0).toLowerCase()}${e.planB.texto.slice(1)}.` : ''].join(' ').trim();
+    else desde.remove();
+
+    const ritmo = n.querySelector('.ritmo');
+    const aguja = ritmo.querySelector('.aguja');
+    for (const fz of def.fases) {
+      const s = document.createElement('span');
+      s.dataset.t = fz.tipo;
+      s.style.flex = String(fz.hasta - fz.desde);
+      ritmo.insertBefore(s, aguja);
+    }
+    const txt = n.querySelector('.txt');
+    const seg = n.querySelector('.seg');
+    const fase = n.querySelector('.fase');
+    const rango = n.querySelector('input');
+    let conError = false;
+    let faseVista = def.fases[0];
+    const escribe = () => {
+      const fz = faseVista;
+      txt.textContent = conError ? `Error: ${def.error.texto.toLowerCase()}` : fz.texto;
+      const d = Math.round((fz.hasta - fz.desde) * 10) / 10;
+      seg.textContent = conError || fz.tipo === 'pausa' ? '' : `${String(d).replace('.', ',')} s`;
+    };
+
+    caja.append(n);
+    const anim = crearAnimacion(n.querySelector('.escena'), def, {
+      alCambiarFase(fz) {
+        faseVista = fz;
+        escribe();
+      },
+      alAvanzar(t) {
+        const k = t / def.duracion;
+        aguja.style.left = `calc(${(k * 100).toFixed(2)}% - 2px)`;
+        if (document.activeElement !== rango) rango.value = String(Math.round(k * 1000));
+      },
+    });
+
+    const play = n.querySelector('.play');
+    const pinta = () => (play.textContent = anim.reproduciendo ? 'Pausa' : 'Reproducir');
+    play.addEventListener('click', () => {
+      anim.reproduciendo ? anim.pausar() : anim.reproducir();
+      pinta();
+    });
+    rango.addEventListener('input', () => {
+      anim.pausar();
+      pinta();
+      anim.ir((Number(rango.value) / 1000) * def.duracion);
+    });
+    const bErr = n.querySelector('.err');
+    bErr.addEventListener('click', () => {
+      conError = !conError;
+      bErr.setAttribute('aria-pressed', String(conError));
+      bErr.textContent = conError ? 'Ver lo correcto' : 'Ver el error';
+      fase.classList.toggle('error', conError);
+      anim.mostrarError(conError);
+      escribe();
+    });
+    if (quieto) {
+      anim.pausar();
+      anim.ir(def.duracion * 0.5);
+      pinta();
+    }
+  }
+
+  fetch('../../src/data/ejercicios.json')
+    .then((r) => r.json())
+    .then((datos) => {
+      caja.textContent = '';
+      for (const e of datos.ejercicios) if (defs[e.animacion]) ficha(e, defs[e.animacion]);
+    })
+    .catch(() => {
+      caja.innerHTML = '<p class="intro">No se pudieron cargar los datos de los ejercicios.</p>';
+    });
+}
+</script>
+</body>
+</html>

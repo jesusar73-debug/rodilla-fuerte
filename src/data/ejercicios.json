@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "reglas": {
+    "diasPorSemana": 3,
+    "duracionMin": [
+      20,
+      25
+    ],
+    "alternancia": "A y B se alternan siempre: semana 1 = A-B-A, semana 2 = B-A-B.",
+    "descansoSeg": {
+      "min": 60,
+      "max": 90
+    },
+    "semanasTecnica": [
+      1,
+      2
+    ],
+    "subirCargaDesdeSemana": 3,
+    "progresion": {
+      "repsExtra": {
+        "min": 1,
+        "max": 2
+      },
+      "sesionesSeguidas": 2,
+      "subirCargaPct": {
+        "min": 2,
+        "max": 10
+      },
+      "texto": "Si haces 1-2 repeticiones más del objetivo en dos sesiones seguidas, sube la carga 2 a 10 % o pasa a la versión de una pierna."
+    },
+    "dolor": {
+      "maxDurante": 3,
+      "calmaEnHoras": 24,
+      "texto": "Molestia de hasta 3/10 durante el ejercicio es aceptable si se calma en 24 h y la rodilla no se hincha. Si no, baja carga o rango."
+    },
+    "rodilla": {
+      "maxFlexionConCargaGrados": 90,
+      "texto": "Sentadillas y zancadas con peso hasta ~90°. Evita cuclillas profundas con carga y giros con el pie fijo bajo peso."
+    },
+    "aviso": "Esta app no sustituye una evaluación presencial de un ortopedista o fisioterapeuta."
+  },
+  "calentamiento": {
+    "minutos": 3,
+    "pasos": [
+      "Marcha en el sitio o bici, 3 min",
+      "10 sentadillas sin peso"
+    ]
+  },
+  "sesiones": {
+    "A": [
+      "peso-muerto-rumano",
+      "step-up",
+      "puente-una-pierna",
+      "talones-una-pierna",
+      "equilibrio-una-pierna"
+    ],
+    "B": [
+      "sentadilla-silla",
+      "curl-deslizante",
+      "zancada-corta",
+      "plancha-lateral",
+      "curl-nordico"
+    ]
+  },
+  "ejercicios": [
+    {
+      "id": "peso-muerto-rumano",
+      "nombre": "Peso muerto rumano",
+      "sesion": "A",
+      "orden": 1,
+      "series": 3,
+      "medida": "reps",
+      "objetivo": {
+        "min": 8,
+        "max": 10
+      },
+      "porPierna": false,
+      "conPeso": true,
+      "equipo": [
+        "mancuernas"
+      ],
+      "musculos": [
+        "isquiotibiales",
+        "glúteos"
+      ],
+      "tempo": "Baja en 2-3 s, sube en 1-2 s",
+      "indicaciones": [
+        "Rodillas un poco dobladas y casi quietas",
+        "Lleva la cadera hacia atrás, no hacia abajo",
+        "Espalda recta; las pesas bajan pegadas a las piernas",
+        "Sube empujando la cadera al frente y aprieta glúteos"
+      ],
+      "errorComun": "Redondear la espalda para bajar más",
+      "animacion": "peso-muerto-rumano",
+      "listo": true,
+      "nota": "Baja hasta que las pesas pasen justo debajo de la rodilla, con la espalda recta."
+    },
+    {
+      "id": "step-up",
+      "nombre": "Step-up a escalón",
+      "sesion": "A",
+      "orden": 2,
+      "series": 3,
+      "medida": "reps",
+      "objetivo": {
+        "min": 8,
+        "max": 8
+      },
+      "porPierna": true,
+      "empiezaCon": "operada",
+      "conPeso": true,
+      "equipo": [
+        "escalón o silla firme",
+        "mancuernas (opcional)"
+      ],
+      "musculos": [
+        "cuádriceps",
+        "glúteos"
+      ],
+      "nota": "Escalón a una altura que deje la rodilla a ~90° al subir el pie.",
+      "indicaciones": [
+        "Todo el pie sobre el escalón",
+        "Sube empujando con la pierna de arriba",
+        "Rodilla alineada con el pie, sin irse hacia adentro",
+        "Baja lento y controlado"
+      ],
+      "errorComun": "Impulsarte con la pierna de abajo",
+      "animacion": "step-up",
+      "listo": true
+    },
+    {
+      "id": "puente-una-pierna",
+      "nombre": "Puente a una pierna",
+      "sesion": "A",
+      "orden": 3,
+      "series": 3,
+      "medida": "reps",
+      "objetivo": {
+        "min": 10,
+        "max": 10
+      },
+      "porPierna": true,
+      "empiezaCon": "operada",
+      "conPeso": false,
+      "equipo": [],
+      "musculos": [
+        "glúteos",
+        "isquiotibiales"
+      ],
+      "indicaciones": [
+        "Talón de apoyo cerca de los glúteos",
+        "Sube la cadera apretando el glúteo",
+        "Cadera nivelada, sin girar",
+        "Pausa de 1 s arriba"
+      ],
+      "errorComun": "Arquear la zona lumbar en vez de usar el glúteo",
+      "animacion": "puente-una-pierna",
+      "listo": true
+    },
+    {
+      "id": "talones-una-pierna",
+      "nombre": "Elevación de talones a una pierna",
+      "sesion": "A",
+      "orden": 4,
+      "series": 2,
+      "medida": "reps",
+      "objetivo": {
+        "min": 12,
+        "max": 15
+      },
+      "porPierna": true,
+      "empiezaCon": "operada",
+      "conPeso": false,
+      "equipo": [
+        "pared o silla para apoyar una mano"
+      ],
+      "musculos": [
+        "pantorrilla"
+      ],
+      "indicaciones": [
+        "Rodilla estirada",
+        "Sube lo más alto que puedas",
+        "Baja lento, en 2-3 s",
+        "Apoya una mano solo para el equilibrio"
+      ],
+      "errorComun": "Rebotar abajo con rango corto",
+      "animacion": "talones-una-pierna",
+      "listo": true
+    },
+    {
+      "id": "equilibrio-una-pierna",
+      "nombre": "Equilibrio en una pierna",
+      "sesion": "A",
+      "orden": 5,
+      "series": 3,
+      "medida": "segundos",
+      "objetivo": {
+        "min": 30,
+        "max": 30
+      },
+      "porPierna": true,
+      "empiezaCon": "operada",
+      "conPeso": false,
+      "equipo": [],
+      "musculos": [
+        "glúteo medio",
+        "tobillo y pie"
+      ],
+      "indicaciones": [
+        "Rodilla de apoyo un poco doblada",
+        "Cadera nivelada",
+        "Mirada fija al frente"
+      ],
+      "errorComun": "Dejar que la rodilla se vaya hacia adentro",
+      "animacion": "equilibrio-una-pierna",
+      "listo": true
+    },
+    {
+      "id": "sentadilla-silla",
+      "nombre": "Sentadilla a silla con peso",
+      "sesion": "B",
+      "orden": 1,
+      "series": 3,
+      "medida": "reps",
+      "objetivo": {
+        "min": 8,
+        "max": 10
+      },
+      "porPierna": false,
+      "conPeso": true,
+      "equipo": [
+        "silla",
+        "mancuerna o pesa"
+      ],
+      "musculos": [
+        "cuádriceps",
+        "glúteos"
+      ],
+      "nota": "Hasta ~90° de rodilla, que es cuando tocas la silla.",
+      "indicaciones": [
+        "Cadera atrás y abajo hasta rozar la silla",
+        "Rodillas en la dirección de los pies",
+        "Pecho arriba, peso en todo el pie",
+        "Sube empujando el piso"
+      ],
+      "errorComun": "Dejarse caer sentado en la silla",
+      "animacion": "sentadilla-silla",
+      "listo": true
+    },
+    {
+      "id": "curl-deslizante",
+      "nombre": "Curl deslizante con toalla",
+      "sesion": "B",
+      "orden": 2,
+      "series": 3,
+      "medida": "reps",
+      "objetivo": {
+        "min": 8,
+        "max": 12
+      },
+      "porPierna": false,
+      "conPeso": false,
+      "equipo": [
+        "toalla",
+        "piso liso"
+      ],
+      "musculos": [
+        "isquiotibiales",
+        "glúteos"
+      ],
+      "nota": "Primero con las dos piernas; luego a una pierna. La cadera se queda arriba toda la serie.",
+      "tempo": "Estira en 3 s, recoge en 1-2 s",
+      "indicaciones": [
+        "Talones sobre la toalla, cadera arriba",
+        "Desliza los talones lejos, lento (3 s)",
+        "Jala los talones hacia ti sin bajar la cadera",
+        "Aprieta glúteos todo el tiempo"
+      ],
+      "errorComun": "Dejar caer la cadera al estirar las piernas",
+      "animacion": "curl-deslizante",
+      "listo": true
+    },
+    {
+      "id": "zancada-corta",
+      "nombre": "Zancada estática de rango corto",
+      "sesion": "B",
+      "orden": 3,
+      "series": 2,
+      "medida": "reps",
+      "objetivo": {
+        "min": 8,
+        "max": 8
+      },
+      "porPierna": true,
+      "empiezaCon": "operada",
+      "conPeso": true,
+      "equipo": [
+        "mancuernas (opcional)"
+      ],
+      "musculos": [
+        "cuádriceps",
+        "glúteos"
+      ],
+      "alternativa": "Sentadilla búlgara",
+      "indicaciones": [
+        "Pies separados como sobre rieles, tronco recto",
+        "Baja vertical; rodilla de adelante hasta ~90° como máximo",
+        "Rodilla de adelante sobre el pie, no hacia adentro",
+        "La rodilla de atrás no toca el piso"
+      ],
+      "errorComun": "Bajar de golpe hasta golpear el piso con la rodilla de atrás",
+      "animacion": "zancada-corta",
+      "listo": true
+    },
+    {
+      "id": "plancha-lateral",
+      "nombre": "Plancha lateral",
+      "sesion": "B",
+      "orden": 4,
+      "series": 2,
+      "medida": "segundos",
+      "objetivo": {
+        "min": 20,
+        "max": 30
+      },
+      "porPierna": true,
+      "porLado": true,
+      "conPeso": false,
+      "equipo": [],
+      "musculos": [
+        "glúteo medio",
+        "abdomen lateral"
+      ],
+      "alternativa": "Caminata lateral con liga",
+      "indicaciones": [
+        "Codo justo debajo del hombro",
+        "Cuerpo en línea recta de cabeza a pies",
+        "Empuja la cadera hacia arriba"
+      ],
+      "errorComun": "Dejar caer la cadera",
+      "animacion": "plancha-lateral",
+      "listo": true
+    },
+    {
+      "id": "curl-nordico",
+      "nombre": "Curl nórdico asistido",
+      "sesion": "B",
+      "orden": 5,
+      "series": 2,
+      "seriesMin": 1,
+      "medida": "reps",
+      "objetivo": {
+        "min": 4,
+        "max": 6
+      },
+      "porPierna": false,
+      "conPeso": false,
+      "desdeSemana": 7,
+      "equipo": [
+        "cojín grueso",
+        "algo firme para sujetar los tobillos"
+      ],
+      "musculos": [
+        "isquiotibiales"
+      ],
+      "tempo": "Baja lo más lento que puedas",
+      "indicaciones": [
+        "Rodillas sobre un cojín grueso, tobillos sujetos",
+        "Cuerpo recto de rodillas a cabeza",
+        "Baja lo más lento que puedas",
+        "Frena con las manos y empuja para volver"
+      ],
+      "errorComun": "Doblar la cadera y sacar los glúteos",
+      "animacion": "curl-nordico",
+      "listo": true,
+      "planB": {
+        "cuando": "Si arrodillarte molesta más de 3/10",
+        "texto": "Haz el curl con toalla a una pierna, bajando lo más lento que puedas",
+        "ejercicio": "curl-deslizante"
+      }
+    }
+  ]
+}

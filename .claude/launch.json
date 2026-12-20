@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--strictPort"],
+      "port": 4173
+    },
+    {
+      "name": "vista-previa",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/servidor.mjs"],
+      "port": 5180
+    }
+  ]
+}
