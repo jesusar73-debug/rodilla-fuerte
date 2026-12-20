@@ -58,6 +58,7 @@ export function importar(texto: string): Datos {
       pierna: a.pierna === 'izquierda' ? 'izquierda' : 'derecha',
       unidad: a.unidad === 'kg' ? 'kg' : 'lb',
       tema: a.tema === 'claro' || a.tema === 'oscuro' ? a.tema : AJUSTES_INICIALES.tema,
+      sonido: a.sonido !== false,
       aceptado: true,
     },
     sesiones: r.sesiones,

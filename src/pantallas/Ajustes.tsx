@@ -1,6 +1,7 @@
-// Ajustes: pierna operada, unidad, tema y copia de seguridad (exportar / importar JSON).
+// Ajustes: pierna operada, unidad, tema, aviso del descanso y copia de seguridad (exportar / importar JSON).
 
 import { useRef, useState } from 'react';
+import { avisarFin, prepararSonido } from '../estado/aviso.ts';
 import { cambiar, leerDatos, reemplazar, useDatos } from '../estado/almacen.ts';
 import { exportar, importar, nombreDeArchivo } from '../logica/respaldo.ts';
 import type { Ajustes as TAjustes } from '../logica/tipos.ts';
@@ -9,6 +10,7 @@ import { Aviso, Marca, Pagina, Segmentos } from '../componentes/ui.tsx';
 export function Ajustes() {
   const { ajustes, sesiones } = useDatos();
   const archivo = useRef<HTMLInputElement>(null);
+  const [prueba, setPrueba] = useState<string>();
   const [mensaje, setMensaje] = useState<{ ok: boolean; texto: string }>();
   const poner = <K extends keyof TAjustes>(k: K, v: TAjustes[K]) => cambiar((d) => ({ ...d, ajustes: { ...d.ajustes, [k]: v } }));
 
@@ -63,6 +65,30 @@ export function Ajustes() {
           { valor: 'oscuro', texto: 'Oscuro' },
         ]}
       />
+
+      <h2 className="mt-6 mb-1 text-lg font-bold">Aviso al terminar el descanso</h2>
+      <p className="mb-3 text-sm text-suave">Siempre vibra (si el teléfono lo permite). El pitido es opcional.</p>
+      <Segmentos nombre="Pitido" valor={ajustes.sonido ? 'si' : 'no'} alCambiar={(v) => poner('sonido', v === 'si')} opciones={[{ valor: 'si', texto: 'Con pitido' }, { valor: 'no', texto: 'Sin pitido' }]} />
+      <button
+        type="button"
+        className="boton mt-2.5 w-full"
+        onClick={() => {
+          prepararSonido();
+          const ok = avisarFin();
+          setPrueba(
+            ok
+              ? 'Aviso enviado. Si no vibró, quita el modo silencio y revisa Ajustes del teléfono → Sonido y vibración.'
+              : 'Este navegador no permite vibrar. Te queda el pitido.',
+          );
+        }}
+      >
+        Probar aviso
+      </button>
+      {prueba && (
+        <p role="status" className="mt-2 text-[15px] text-suave">
+          {prueba}
+        </p>
+      )}
 
       <h2 className="mt-8 text-lg font-bold">Copia de seguridad</h2>
       <p className="mt-1 mb-3 text-[15px] text-suave">

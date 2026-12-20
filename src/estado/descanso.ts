@@ -1,6 +1,7 @@
 // Temporizador de descanso. Cuenta contra una hora de fin (no sumando intervalos), así sobrevive a la pantalla bloqueada.
 
 import { useSyncExternalStore } from 'react';
+import { prepararSonido } from './aviso.ts';
 
 export const DESCANSO_SEG = 90;
 
@@ -9,6 +10,7 @@ const oyentes = new Set<() => void>();
 const avisar = () => oyentes.forEach((o) => o());
 
 export function empezarDescanso(seg = DESCANSO_SEG): void {
+  prepararSonido(); // se llama desde el toque en "Marcar hecha"
   fin = Date.now() + seg * 1000;
   avisar();
 }

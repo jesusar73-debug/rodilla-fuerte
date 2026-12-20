@@ -1,6 +1,7 @@
-// Barra de descanso fija abajo: cuenta regresiva grande, +15 s y saltar. Vibra al terminar.
+// Barra de descanso fija abajo: cuenta regresiva grande, +15 s y saltar. Vibra y pita al terminar.
 
 import { useEffect, useRef, useState } from 'react';
+import { avisarFin } from '../estado/aviso.ts';
 import { DESCANSO_SEG, sumarDescanso, terminarDescanso, useFinDescanso } from '../estado/descanso.ts';
 
 export function Descanso({ sobreBarra = false }: { sobreBarra?: boolean }) {
@@ -21,7 +22,7 @@ export function Descanso({ sobreBarra = false }: { sobreBarra?: boolean }) {
   useEffect(() => {
     if (listo && !vibro.current) {
       vibro.current = true;
-      navigator.vibrate?.([200, 100, 200]);
+      avisarFin();
     }
     if (!listo) return;
     const id = setTimeout(terminarDescanso, 20_000); // se cierra solo a los 20 s de terminar

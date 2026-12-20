@@ -11,6 +11,8 @@ export interface Ajustes {
   pierna: Pierna;
   unidad: Unidad;
   tema: Tema;
+  /** Pitido al terminar el descanso. */
+  sonido: boolean;
   /** Aceptó el aviso de primer uso. */
   aceptado: boolean;
 }
@@ -65,4 +67,4 @@ export interface Ejercicio {
   animacion: string;
 }
 
-export const AJUSTES_INICIALES: Ajustes = { pierna: 'derecha', unidad: 'lb', tema: 'auto', aceptado: false };
+export const AJUSTES_INICIALES: Ajustes = { pierna: 'derecha', unidad: 'lb', tema: 'auto', sonido: true, aceptado: false };

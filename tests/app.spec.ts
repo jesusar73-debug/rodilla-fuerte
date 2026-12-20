@@ -25,7 +25,7 @@ function historial(fechas: Date[], valor = 9): Sesion[] {
 }
 
 async function sembrar(page: Page, sesiones: Sesion[]) {
-  const datos: Datos = { ajustes: { pierna: 'derecha', unidad: 'lb', tema: 'auto', aceptado: true }, sesiones };
+  const datos: Datos = { ajustes: { pierna: 'derecha', unidad: 'lb', tema: 'auto', sonido: true, aceptado: true }, sesiones };
   // Solo la primera carga: después la app manda sobre sus datos.
   await page.addInitScript(([k, v]) => {
     if (!sessionStorage.getItem('sembrado')) {
@@ -179,6 +179,39 @@ test('copia de seguridad: exportar y volver a cargar en un teléfono vacío', as
   await expect(p2.locator('[data-dia="2026-12-09"]')).toHaveAttribute('data-hecho', 'B');
   await expect(p2.locator('[data-racha]')).toHaveText('1');
   await otro.close();
+});
+
+test('al terminar el descanso vibra y pita; se puede probar y apagar el pitido', async ({ page }) => {
+  // Registra las llamadas a vibrar y los pitidos (osciladores que arrancan).
+  await page.addInitScript(() => {
+    const w = window as unknown as { avisos: string[] };
+    w.avisos = [];
+    navigator.vibrate = ((p: VibratePattern) => (w.avisos.push(`vibra ${String(p)}`), true)) as Navigator["vibrate"];
+    const original = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...a: [number?]) {
+      w.avisos.push(`pita ${this.frequency.value}`);
+      return original.apply(this, a);
+    };
+  });
+  const avisos = () => page.evaluate(() => (window as unknown as { avisos: string[] }).avisos.splice(0));
+  await page.clock.install({ time: dia(7, 19) });
+  await sembrar(page, []);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Empezar sesión A' }).tap();
+  await page.getByRole('button', { name: /Peso muerto rumano/ }).tap();
+  await page.getByRole('button', { name: 'Marcar hecha' }).first().tap();
+  await expect(page.getByRole('timer')).toContainText('1:30');
+  expect(await avisos()).toEqual([]);
+  await page.clock.runFor(91_000);
+  await expect(page.getByRole('timer')).toContainText('¡Listo!');
+  expect(await avisos()).toEqual(['pita 880', 'pita 1175', 'vibra 300,120,300']);
+
+  // Ajustes: sin pitido, y el botón de prueba solo vibra.
+  await page.goto('/#/ajustes');
+  await page.getByRole('radio', { name: 'Sin pitido' }).tap();
+  await page.getByRole('button', { name: 'Probar aviso' }).tap();
+  await expect(page.getByRole('status')).toContainText('Aviso enviado');
+  expect(await avisos()).toEqual(['vibra 300,120,300']);
 });
 
 test('instalable: manifiesto en español con sus íconos', async ({ page, request }) => {
